@@ -143,8 +143,10 @@ const fmtWeek = w => new Date(w + 'T00:00:00Z').toLocaleDateString('en-GB', { da
 // --- map ---
 const map = L.map('map', { zoomControl: false, attributionControl: true }).setView([48.4, 36.4], 7);
 const attribution = '<a href="https://understandingwar.org">ISW/CTP</a> · <a href="https://firms.modaps.eosdis.nasa.gov">NASA FIRMS</a> · <a href="https://acleddata.com">ACLED</a> · © OpenStreetMap © CARTO';
-const bases = { Dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution, maxZoom: 14 }) };
-if (D.raster) bases.Voyager = L.tileLayer(D.raster, { attribution, maxZoom: 18 });
+// Keyless CARTO URLs now return placeholder tiles, so Dark reuses the keyed RASTER_URL with a different style.
+const tile = style => L.tileLayer(D.raster.replace('/voyager/', `/${style}/`), { attribution, maxZoom: 18 });
+const bases = D.raster ? { Voyager: tile('voyager'), Dark: tile('dark_all') }
+  : { Dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution, maxZoom: 18 }) };
 (bases.Voyager || bases.Dark).addTo(map);
 L.control.zoom({ position: 'topright' }).addTo(map);
 L.control.layers(bases, null, { position: 'topright' }).addTo(map);
