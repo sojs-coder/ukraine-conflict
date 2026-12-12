@@ -1,4 +1,4 @@
-# ukraine-conflict
+# Ukraine Conflict Tracker
 
 Week-by-week map of the war in Ukraine from public data only. Live at [sojs.dev/ukraine-conflict](https://sojs.dev/ukraine-conflict).
 
