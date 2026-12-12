@@ -15,3 +15,5 @@ python main.py           # serve + daily rebuild
 ```
 
 Env: `FIRMS_MAP_KEY`, `ACLED_EMAIL`, `ACLED_PASSWORD`, optional `RASTER_URL` (basemap tile template).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): all PRs welcome, fresher data first.
