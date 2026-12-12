@@ -3,7 +3,7 @@
 Week-by-week map of the war in Ukraine from public data only. Live at [sojs.dev/ukraine-conflict](https://sojs.dev/ukraine-conflict).
 
 - **Control lines:** ISW / Critical Threats daily assessment (Russian-held, advances, infiltration, last-24h change)
-- **Fires:** NASA FIRMS VIIRS (NOAA-21), binned weekly on a ~5 km grid
+- **Fires:** NASA FIRMS VIIRS (NOAA-20 + NOAA-21), binned weekly on a ~5 km grid
 - **Combat events:** ACLED battles and remote violence, binned weekly (only aggregated counts are published)
 
 `scope.py` fetches everything and writes `index.html`. `main.py` serves that page and rebuilds it daily at 06:00 UTC (it runs on Railway).

@@ -67,14 +67,17 @@ def fetch_isw():
 
 
 def fetch_firms(key, start):
-    pts, day = [], start
-    while day <= dt.date.today():
-        # ponytail: 5-day chunks, one satellite. NOAA-21 is current (S-NPP stopped 2026-11-02); check /api/data_availability if it goes quiet
-        url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/VIIRS_NOAA21_NRT/{','.join(map(str, BBOX))}/5/{day}"
-        for r in csv.DictReader(io.StringIO(get(url))):
-            if r.get("confidence") != "l":
-                pts.append((week_of(r["acq_date"]), float(r["latitude"]), float(r["longitude"])))
-        day += dt.timedelta(days=5)
+    # Both current VIIRS satellites, for more passes (S-NPP stopped 2026-11-02). If one goes quiet, check
+    # /api/data_availability. ponytail: a fire seen by both counts twice; fine for an intensity heatmap.
+    pts = []
+    for src in ("VIIRS_NOAA21_NRT", "VIIRS_NOAA20_NRT"):
+        day = start
+        while day <= dt.date.today():
+            url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{src}/{','.join(map(str, BBOX))}/5/{day}"
+            for r in csv.DictReader(io.StringIO(get(url))):
+                if r.get("confidence") != "l":
+                    pts.append((week_of(r["acq_date"]), float(r["latitude"]), float(r["longitude"])))
+            day += dt.timedelta(days=5)
     return pts
 
 
